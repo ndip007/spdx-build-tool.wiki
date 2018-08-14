@@ -31,11 +31,34 @@ This module is responsible for discovering which type of project we are dealing 
 The manager class recieves a project directory as input and is responsible for getting which file to parse for dependencies.
 The parser recieves a single package.json(in the case of a node project) file directory as input, and parses it to return the dependencies.
 
+#### Code written:
+I wrote the code that does the following:
+- Determines the type of project we are dealing with(either python or node), by searching the files specific to the projects(requirements, setup.py, package.json, node_modules)
+- Parses the files that contain dependency info to extract information for the downloader module
+
 ### Downloader module
 The downloader module uses the input from the analyser module to download package dependencies into a temp directory.
 
+#### Code written:
+I wrote the code that enables the user to 
+- download dependencies both for node and python projects
+- For python projects, dependencies are listed in the `requirements` file
+- For node projects, dependencies are listed in the `package.json` file
+- So these files are parsed to extract the necessary dependencies information
+- using pip for python projects
+- using the following python libraries for node projects: tarfile, collections, asyncio, aiofiles, aiohttp, multiprocessing
+- Prior to any download, the internet connection is checked and downloads are started only if there is a good internet connection available.
+
 ### Scanner module
 The scanner module is responsible for scanning the project being built using scancode-toolkit.
+
+#### Code written:
+For this module, I wrote a python class called `PkgScanner` 
+- that recieves as input the directory of the project being checked, 
+- downloads scancode (if it is the first time the plugin is run), 
+- unzips the scancode zip,
+- using `extractcode`, extracts content of the downloaded dependencies
+- Scans the project and outputs two spdx files (in tag-value and in rdf formats)
 
 ## How to test the plugin
 
