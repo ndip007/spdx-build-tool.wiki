@@ -17,6 +17,8 @@ THis project is generally about implementing a build tool spdx file generator pl
 
 ## Development constraints
 
+## NB: All code in this repository was written by myself, @ndip007 during the Google summer of code 2018 program
+
 The first two project types selected were:
 - Python projects
 - Node projects
